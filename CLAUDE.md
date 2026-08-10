@@ -54,6 +54,17 @@ When the user provides a definition, record it here verbatim with the date.
 3. **Compliance question** — whether/how real PHI may ever be used in this
    repo (governing policy, deidentification standard, approval owner). Until
    answered, hard rule 2 stands: deidentified samples in `data/samples/` only.
+   - **2026-08-10 — concrete instance, BLOCKED.** User asked to build a
+     sign-in website ("PATH", a partner-access tool for hospitals / health
+     systems, ref: path.mdandersonapps.com) sourced from a live production
+     view `PATH.v_Hospital_All_v2`. Not connected, not sampled, schema not
+     pulled — hard rule 2 forbids touching a production/identifiable source
+     until this question is answered. To unblock, user must supply: (a) the
+     approval owner authorizing this use, (b) whether `v_Hospital_All_v2`
+     contains PHI/direct identifiers or facility-level reference data only,
+     (c) governing policy + deidentification standard. Compliant interim
+     path: user supplies the schema as text, we build against a synthetic
+     deidentified sample in `data/samples/`.
 
 ## Repo layout
 
@@ -66,3 +77,10 @@ When the user provides a definition, record it here verbatim with the date.
 - **2026-08-08** — Initial multi-agent structure created (4 agents, this
   memory file, `data/samples/` placeholder). No data touched, no business
   logic written. Blocked on the three open questions above.
+- **2026-08-10** — User requested building the "PATH" partner-access
+  website sourced from the live production view `PATH.v_Hospital_All_v2`
+  (ref: path.mdandersonapps.com). STOPPED per hard rule 2: did not connect,
+  sample, or read the schema from the live source. Recorded as a blocked
+  instance under open question 3. Offered the compliant interim path
+  (user-supplied schema → synthetic sample in `data/samples/`). Awaiting the
+  three compliance answers before any real-data work proceeds.
